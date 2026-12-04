@@ -1,0 +1,21 @@
+MaterialDef Camera Motion Blur {
+    MaterialParameters {
+        Int BoundDrawBuffer
+        Int NumSamples
+        Int NumSamplesDepth
+        Texture2D Texture
+        Texture2D DepthTexture
+        Matrix4 InverseViewProjection
+        Matrix4 PreviousViewProjection
+        Float ShutterScale
+    }
+    Technique {
+        VertexShader GLSL300 GLSL150 GLSL100: Common/MatDefs/Post/Post.vert
+        FragmentShader GLSL300 GLSL150 GLSL100: MatDefs/MotionBlur.frag
+        Defines {
+            BOUND_DRAW_BUFFER: BoundDrawBuffer
+            RESOLVE_MS: NumSamples
+            RESOLVE_DEPTH_MS: NumSamplesDepth
+        }
+    }
+}

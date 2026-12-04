@@ -1,0 +1,29 @@
+MaterialDef Custom Deferred Lighting {
+    MaterialParameters {
+        Texture2D BaseOcclusion -LINEAR
+        Texture2D NormalRoughness -LINEAR
+        Texture2D EmissiveMetallic -LINEAR
+        Texture2D SceneDepth -LINEAR
+        Matrix4 InverseViewProjection
+        Vector3 EyePosition
+        Boolean DirectionalShadows
+        Boolean ShadowHardware
+        Texture2D DirectionalShadow0
+        Matrix4 DirectionalShadowMatrix0
+        Float DirectionalShadowIntensity
+    }
+    Technique {
+        LightMode SinglePassAndImageBased
+        VertexShader GLSL150: MatDefs/CustomDeferredLighting.vert
+        FragmentShader GLSL150: MatDefs/CustomDeferredLighting.frag
+        Defines {
+            DIRECTIONAL_SHADOWS: DirectionalShadows
+            SHADOW_HARDWARE: ShadowHardware
+        }
+        RenderState {
+            DepthTest Off
+            DepthWrite Off
+            FaceCull Off
+        }
+    }
+}

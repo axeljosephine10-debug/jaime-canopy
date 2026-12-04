@@ -1,0 +1,19 @@
+MaterialDef CustomBloomTone {
+    MaterialParameters {
+        Texture2D Texture
+        Texture2D GlowMap
+        Float GlowFactor
+        Vector3 Exposure
+        Vector3 Gamma
+        Int BoundDrawBuffer
+        Int NumSamples
+    }
+    Technique {
+        VertexShader GLSL300 GLSL150 GLSL100: Common/MatDefs/Post/Post.vert
+        FragmentShader GLSL300 GLSL150 GLSL100: MatDefs/CustomBloomTone.frag
+        Defines {
+            BOUND_DRAW_BUFFER: BoundDrawBuffer
+            RESOLVE_MS: NumSamples
+        }
+    }
+}

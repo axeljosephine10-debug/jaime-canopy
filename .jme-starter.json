@@ -1,0 +1,29 @@
+{
+  "original": {
+    "sha256": "830375b11c1b0800fb6b340094a177bd26664e0fd237b353b1550e3aada7dead",
+    "gitBlob": "747050a5aa0a0703c394fa5253d49f65a99c20fc"
+  },
+  "reviews": [
+    {
+      "starter": {
+        "sha256": "928fd240dc7716127b54e66868d513a881e1e394794040a139c4b541f9c4bd00",
+        "gitBlob": "2d0a9af5aa8f07803a02fb8fbbe27ec4801db390"
+      },
+      "note": "Applied GitHub Actions and target discovery, adapted README, added jME SaferAllocator and aligned SaferAlloc 0.0.12 and native bootstrap 0.1.5. Desktop compilation, packaging and formatting passed. Tests, allocator runtime, and hosted CI not run at user request. Mobile targets remain disabled; existing launcher and Java compatibility choices retained."
+    },
+    {
+      "starter": {
+        "sha256": "748d526e515159c28dd33933205a1da3841f91f0c4e8624c1d9ac1caab1d88a8",
+        "gitBlob": "56fba14d5abe7601dd2a04f693b9ee680061a9f4"
+      },
+      "note": "Applied live desktop asset classpath and packed distribution/release staging, included game-assets for desktop and ported separate Play asset-pack configuration; mobile remains disabled. Linux Gradle tests, formatting, desktop distribution, release staging, classpath/archive checks and timed software-rendered run passed. SaferAlloc native loading still failed before fallback; native allocator and hosted release remain unverified."
+    },
+    {
+      "starter": {
+        "sha256": "d16ac1ef81875584f073274c0ee13e6242d449e60ace33c46de0306ff2d3390d",
+        "gitBlob": "78ce0c34c9b6608c2ef233574dd5bfa49e194e01"
+      },
+      "note": "Applied AppImage and Proton release matrix, title-based artifacts, packaging helper and launcher manifest; preserved version-tag publishing. Local tests, formatting, desktop distribution, release staging, native x64 and Proton package builds passed. Native AppImage reached deferred rendering with SaferAlloc fallback; Proton AppImage structure passed but graphical start was not verified because headless execution timed out and Gamescope could not create Xwayland. ARM64 and hosted CI not verified."
+    }
+  ]
+}
